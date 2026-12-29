@@ -1,0 +1,26 @@
+apiVersion: devsy.sh/v1alpha1
+kind: Pool
+metadata:
+  name: word-check
+spec:
+  source:
+    repo: https://github.com/devsy-org/examples
+    devcontainerPath: devsy/local-agent-pool/.devcontainer/devcontainer.json
+  provider:
+    name: docker
+  capacity:
+    maxConcurrent: 1
+    maxQueued: 1
+  lifecycle:
+    ttl: 5m
+    jobTimeout: 3m
+  workspace:
+    limits:
+      cpus: 0.5
+      memory: 256m
+      pids: 128
+  agents:
+    count:
+      command: [sh, devsy/local-agent-pool/count.sh]
+    hold:
+      command: [sleep, "120"]

@@ -1,0 +1,5 @@
+{
+  "name": "Local pool example",
+  "image": "debian:bookworm-slim",
+  "workspaceFolder": "/workspace"
+}
